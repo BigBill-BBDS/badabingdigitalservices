@@ -1,52 +1,1066 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>Solutions First</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bada Bing Digital Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
+  :root {
+    --ink: #111116;
+    --signal: #E8302A;
+    --bone: #F4F4F2;
+    --mid: #888888;
+    --white: #ffffff;
+    --playfair: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', Helvetica, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--bone);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(17,17,22,0.96);
+    backdrop-filter: blur(8px);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+  }
+
+  .nav-badge {
+    width: 42px;
+    height: 42px;
+    background: var(--white);
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .nav-badge span {
+    font-family: var(--playfair);
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  .nav-wordmark {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-wordmark .name {
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--white);
+    letter-spacing: -0.2px;
+  }
+
+  .nav-wordmark .sub {
+    font-family: var(--sans);
+    font-weight: 300;
+    font-size: 8.5px;
+    color: var(--mid);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-top: 1px;
+    position: relative;
+    padding-bottom: 4px;
+  }
+
+  .nav-wordmark .sub::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--signal);
+    border-radius: 1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+    align-items: center;
+  }
+
+  .nav-links a {
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-links .cta {
+    background: var(--signal);
+    color: var(--white);
+    padding: 0.55rem 1.25rem;
+    border-radius: 4px;
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+    transition: opacity 0.2s;
+  }
+
+  .nav-links .cta:hover { opacity: 0.88; color: var(--white); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    background: var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 3rem 5rem;
+    gap: 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #hero::before {
+    content: 'BB';
+    font-family: var(--playfair);
+    font-weight: 900;
+    font-size: 420px;
+    color: rgba(255,255,255,0.025);
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    line-height: 1;
+    pointer-events: none;
+    letter-spacing: -20px;
+    user-select: none;
+  }
+
+  .hero-left { position: relative; z-index: 2; }
+
+  .hero-eyebrow {
+    font-family: var(--sans);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 1.75rem;
+  }
+
+  .hero-headline {
+    font-family: var(--playfair);
+    font-weight: 700;
+    font-size: clamp(52px, 5.5vw, 80px);
+    line-height: 1.05;
+    color: var(--white);
+    margin-bottom: 2rem;
+  }
+
+  .hero-headline em {
+    font-style: italic;
+    color: var(--signal);
+  }
+
+  .hero-sub {
+    font-family: var(--sans);
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.55);
+    max-width: 420px;
+    margin-bottom: 2.75rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    background: var(--signal);
+    color: var(--white);
+    padding: 0.9rem 2rem;
+    border-radius: 4px;
+    font-family: var(--sans);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+    transition: opacity 0.2s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover { opacity: 0.88; }
+
+  .btn-ghost {
+    color: rgba(255,255,255,0.5);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 400;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+  .hero-right {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+  }
+
+  .hero-stat-block {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding: 1.75rem 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .hero-stat-block:last-child { border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+  .stat { }
+
+  .stat-num {
+    font-family: var(--playfair);
+    font-weight: 700;
+    font-size: 42px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-num span { color: var(--signal); }
+
+  .stat-label {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.05em;
+    line-height: 1.5;
+  }
+
+  /* ── PROOF STRIP ── */
+  #proof {
+    background: var(--signal);
+    padding: 1.5rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+  }
+
+  .proof-item {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .proof-item::before {
+    content: '';
+    width: 4px;
+    height: 4px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .proof-item:first-child::before { display: none; }
+
+  .proof-item strong { color: var(--white); font-weight: 500; }
+
+  /* ── SERVICES ── */
+  #services {
+    padding: 7rem 3rem;
+    background: var(--bone);
+  }
+
+  .section-tag {
+    font-family: var(--sans);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--signal);
+    margin-bottom: 1rem;
+  }
+
+  .spread-opener {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .spread-left {
+    padding: 3rem 3rem 3rem 0;
+    border-right: 1px solid rgba(17,17,22,0.12);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .spread-title {
+    font-family: var(--playfair);
+    font-weight: 900;
+    font-size: clamp(52px, 6vw, 80px);
+    line-height: 0.92;
+    color: var(--ink);
+    letter-spacing: -2px;
+    margin-bottom: 2.5rem;
+  }
+
+  .spread-title em {
+    font-style: italic;
+    color: var(--signal);
+    display: block;
+  }
+
+  .spread-pull {
+    font-family: var(--playfair);
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #666;
+    border-left: 2px solid var(--signal);
+    padding-left: 1.25rem;
+    margin-top: auto;
+  }
+
+  .vol-mark {
+    font-family: var(--sans);
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #bbb;
+    margin-top: 2rem;
+  }
+
+  .spread-right {
+    padding: 3rem 0 3rem 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .service-entry {
+    padding: 1.75rem 0;
+    border-bottom: 1px solid rgba(17,17,22,0.1);
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 0 1.25rem;
+    align-items: start;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-entry:first-child { padding-top: 0; }
+  .service-entry:last-child { border-bottom: none; }
+
+  .service-entry::before {
+    content: '';
+    position: absolute;
+    left: -3rem;
+    top: 0; bottom: 0;
+    width: 0;
+    background: rgba(232,48,42,0.05);
+    transition: width 0.35s ease;
+    z-index: 0;
+  }
+
+  .service-entry:hover::before { width: calc(100% + 6rem); }
+
+  .service-letter {
+    font-family: var(--playfair);
+    font-style: italic;
+    font-size: 12px;
+    color: var(--signal);
+    padding-top: 5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .service-body { position: relative; z-index: 1; }
+
+  .service-name {
+    font-family: var(--playfair);
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  .service-line-desc {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: #777;
+  }
+
+  .spread-footer {
+    margin-top: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(17,17,22,0.1);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .spread-footer-text {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 300;
+    color: #999;
+    letter-spacing: 0.03em;
+  }
+
+  .spread-cta {
+    font-family: var(--playfair);
+    font-style: italic;
+    font-size: 15px;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--signal);
+    padding-bottom: 2px;
+    transition: color 0.2s;
+  }
+
+  .spread-cta:hover { color: var(--signal); }
+
+  /* ── HOW ── */
+  #how {
+    background: var(--ink);
+    padding: 7rem 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #how::after {
+    content: '';
+    position: absolute;
+    bottom: 0; right: 0;
+    width: 40%;
+    height: 2px;
+    background: var(--signal);
+  }
+
+  .how-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .how-header {
+    margin-bottom: 5rem;
+  }
+
+  .how-headline {
+    font-family: var(--playfair);
+    font-weight: 700;
+    font-size: clamp(36px, 3.5vw, 52px);
+    color: var(--white);
+    line-height: 1.1;
+    max-width: 520px;
+  }
+
+  .how-headline em { font-style: italic; color: var(--signal); }
+
+  .how-steps {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+  }
+
+  .how-step {
+    padding: 3rem 3rem 3rem 0;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    padding-right: 3rem;
+  }
+
+  .how-step:last-child { border-right: none; padding-right: 0; padding-left: 3rem; }
+  .how-step:nth-child(2) { padding-left: 3rem; }
+
+  .how-step-marker {
+    font-family: var(--playfair);
+    font-style: italic;
+    font-size: 13px;
+    color: var(--signal);
+    margin-bottom: 2rem;
+    letter-spacing: 0.05em;
+  }
+
+  .how-step-title {
+    font-family: var(--playfair);
+    font-weight: 700;
+    font-size: 24px;
+    color: var(--white);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+
+  .how-step-desc {
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 300;
+    line-height: 1.75;
+    color: rgba(255,255,255,0.45);
+  }
+
+  /* ── WORK ── */
+  #work {
+    background: var(--bone);
+    padding: 7rem 3rem;
+  }
+
+  .work-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .work-headline {
+    font-family: var(--playfair);
+    font-weight: 700;
+    font-size: clamp(36px, 3.5vw, 52px);
+    color: var(--ink);
+    line-height: 1.1;
+  }
+
+  .work-note {
+    font-family: var(--sans);
+    font-size: 13px;
+    color: var(--mid);
+    font-style: italic;
+    max-width: 280px;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .work-placeholder {
+    background: var(--ink);
+    border-radius: 4px;
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .work-placeholder::before {
+    content: 'First client site goes here.';
+    font-family: var(--playfair);
+    font-style: italic;
+    font-size: clamp(28px, 3vw, 44px);
+    color: rgba(255,255,255,0.08);
+    position: absolute;
+    text-align: center;
+    padding: 2rem;
+    line-height: 1.3;
+  }
+
+  .work-coming {
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+    position: relative;
+    z-index: 1;
+  }
+
+  .work-signal {
+    width: 40px;
+    height: 3px;
+    background: var(--signal);
+    border-radius: 1.5px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--white);
+    padding: 7rem 3rem;
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 6rem;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .about-left { }
+
+  .about-headline {
+    font-family: var(--playfair);
+    font-weight: 700;
+    font-size: clamp(36px, 3.5vw, 52px);
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 2rem;
+  }
+
+  .about-headline em { font-style: italic; color: var(--signal); }
+
+  .about-text {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 1.85;
+    color: #555;
+    margin-bottom: 1.25rem;
+  }
+
+  .about-text strong {
+    color: var(--ink);
+    font-weight: 500;
+  }
+
+  .about-right {
+    position: relative;
+  }
+
+  .about-pull {
+    font-family: var(--playfair);
+    font-style: italic;
+    font-size: clamp(26px, 2.5vw, 36px);
+    line-height: 1.35;
+    color: var(--ink);
+    border-left: 3px solid var(--signal);
+    padding-left: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .about-name {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink);
+    letter-spacing: 0.05em;
+  }
+
+  .about-title {
+    font-family: var(--sans);
+    font-size: 12px;
+    font-weight: 300;
+    color: var(--mid);
+    margin-top: 0.2rem;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--ink);
+    padding: 7rem 3rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  #contact::before {
+    content: 'Let\'s talk.';
+    font-family: var(--playfair);
+    font-weight: 900;
+    font-size: 240px;
+    color: rgba(255,255,255,0.02);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .contact-inner { position: relative; z-index: 1; }
+
+  .contact-headline {
+    font-family: var(--playfair);
+    font-weight: 700;
+    font-size: clamp(40px, 4vw, 64px);
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .contact-headline em { font-style: italic; color: var(--signal); }
+
+  .contact-sub {
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.45);
+    margin-bottom: 3rem;
+    line-height: 1.6;
+  }
+
+  .contact-email {
+    display: inline-block;
+    font-family: var(--playfair);
+    font-style: italic;
+    font-size: clamp(20px, 2vw, 28px);
+    color: var(--white);
+    text-decoration: none;
+    border-bottom: 2px solid var(--signal);
+    padding-bottom: 4px;
+    margin-bottom: 3rem;
+    transition: color 0.2s;
+  }
+
+  .contact-email:hover { color: var(--signal); }
+
+  .contact-or {
+    display: block;
+    font-family: var(--sans);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.2);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0a0a0d;
+    padding: 2rem 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+
+  .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+  }
+
+  .footer-badge {
+    width: 30px;
+    height: 30px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .footer-badge span {
+    font-family: var(--playfair);
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+    letter-spacing: -1.5px;
+    line-height: 1;
+  }
+
+  .footer-name {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.4);
+  }
+
+  .footer-copy {
+    font-family: var(--sans);
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
+    #hero::before { font-size: 200px; right: -30px; }
+    .hero-right { display: none; }
+    #proof { padding: 1.25rem 1.5rem; gap: 1rem; }
+    #services, #how, #work, #about, #contact { padding: 5rem 1.5rem; }
+    .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
+    .spread-opener { grid-template-columns: 1fr; }
+    .spread-left { padding: 2rem 0; border-right: none; border-bottom: 1px solid rgba(17,17,22,0.12); }
+    .spread-right { padding: 2rem 0 0; }
+    .spread-title { font-size: 52px; }
+    .service-entry::before { display: none; }
+    .how-steps { grid-template-columns: 1fr; }
+    .how-step { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 2rem 0; }
+    .how-step:last-child { padding-left: 0; }
+    .how-step:nth-child(2) { padding-left: 0; }
+    .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+    .work-note { text-align: left; }
+    footer { padding: 1.5rem; }
+  }
+</style>
+</head>
 <body>
 
-<header>
-  <h2>Solutions First</h2>
-  <nav>
-    <a href="index.html">Home</a>
-    <a href="services.html">Services</a>
-    <a href="gallery.html">Gallery</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</header>
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <div class="nav-badge"><span>BB</span></div>
+    <div class="nav-wordmark">
+      <span class="name">Bada Bing</span>
+      <span class="sub">Digital Services</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Our Work</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact" class="cta">Get Started</a></li>
+  </ul>
+</nav>
 
-<section class="hero">
-  <h1>Website Solutions That Put Your Business First</h1>
-  <p>We take the work out of building your online presence — so you can focus on running your business.</p>
-  <button onclick="location.href='contact.html'">Get Started</button>
-</section>
-
-<section class="section">
-  <h2>Why Choose Us</h2>
-  <div class="card-grid">
-    <div class="card">⚡ Fast, professional website creation</div>
-    <div class="card">📱 Fully responsive on all devices</div>
-    <div class="card">🔧 Ongoing support & maintenance</div>
-    <div class="card">🌐 Cross-domain monitoring</div>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Bada Bing Digital Services</p>
+    <h1 class="hero-headline">Web Presence.<br><em>Built Right.</em></h1>
+    <p class="hero-sub">Your business is out there doing the work. Your website should be doing it too. We build sites that show up, look sharp, and turn browsers into buyers.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start the conversation</a>
+      <a href="#work" class="btn-ghost">See our work</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-stat-block">
+      <div class="stat">
+        <div class="stat-num">97<span>%</span></div>
+        <div class="stat-label">of customers research a business online before visiting</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">8<span>s</span></div>
+        <div class="stat-label">average time before a visitor decides to stay or leave</div>
+      </div>
+    </div>
+    <div class="hero-stat-block">
+      <div class="stat">
+        <div class="stat-num">75<span>%</span></div>
+        <div class="stat-label">of people judge a business's credibility by its website</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num"><span>$</span>0</div>
+        <div class="stat-label">what most of your competitors are investing in their web presence</div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="section">
-  <h2>What Clients Say</h2>
-  <div class="card-grid">
-    <div class="card">“Solutions First built our website in under two weeks and it looks incredible.” — Megan R.</div>
-    <div class="card">“We immediately saw more traffic and inquiries. Worth every penny.” — Carlos D.</div>
-    <div class="card">“Professional, friendly, and fast. They handled everything.” — Jasmine T.</div>
+<!-- PROOF STRIP -->
+<div id="proof">
+  <div class="proof-item"><strong>Fast turnaround.</strong> Sites delivered in days, not months</div>
+  <div class="proof-item">Built for businesses with <strong>real Google reviews</strong> and zero web presence</div>
+  <div class="proof-item">Setup fee + simple monthly maintenance. <strong>No surprises.</strong></div>
+  <div class="proof-item">You run your business. <strong>We handle the rest.</strong></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-tag">What we do</div>
+  <div class="spread-opener">
+    <div class="spread-left">
+      <h2 class="spread-title">Built<br>for<br><em>yours.</em></h2>
+      <p class="spread-pull">Every service we offer exists for one reason — to take something you've already built and make sure the world can find it, trust it, and come back to it.</p>
+      <p class="vol-mark">Bada Bing Digital Services &mdash; Wilmington, NC</p>
+    </div>
+    <div class="spread-right">
+      <div class="service-entry reveal">
+        <span class="service-letter">i.</span>
+        <div class="service-body">
+          <h3 class="service-name">Website Design & Development</h3>
+          <p class="service-line-desc">Custom-built from the ground up. Reflects your business, not a template someone else already bought.</p>
+        </div>
+      </div>
+      <div class="service-entry reveal">
+        <span class="service-letter">ii.</span>
+        <div class="service-body">
+          <h3 class="service-name">Online Presence & Visibility</h3>
+          <p class="service-line-desc">Your reputation is already there. We put it everywhere your next customer is looking — search, directories, the works.</p>
+        </div>
+      </div>
+      <div class="service-entry reveal">
+        <span class="service-letter">iii.</span>
+        <div class="service-body">
+          <h3 class="service-name">Brand Identity</h3>
+          <p class="service-line-desc">Logo, palette, type. The complete first impression — sharp on a screen, sharp on a card, sharp everywhere it shows up.</p>
+        </div>
+      </div>
+      <div class="service-entry reveal">
+        <span class="service-letter">iv.</span>
+        <div class="service-body">
+          <h3 class="service-name">Monthly Maintenance</h3>
+          <p class="service-line-desc">We stay in. Updates, edits, uptime. You run your business — we make sure your site keeps running it with you.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="spread-footer">
+    <span class="spread-footer-text">Four services. One focus &mdash; your growth.</span>
+    <a href="#contact" class="spread-cta">Start the conversation &rarr;</a>
   </div>
 </section>
 
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-inner">
+    <div class="how-header">
+      <div class="section-tag" style="color:rgba(232,48,42,0.8);">How it works</div>
+      <h2 class="how-headline">Simple process.<br><em>Real results.</em></h2>
+    </div>
+    <div class="how-steps">
+      <div class="how-step reveal">
+        <div class="how-step-marker">First —</div>
+        <h3 class="how-step-title">We talk</h3>
+        <p class="how-step-desc">One call. You tell us what your business does, who your customers are, and what you actually need. We listen. No sales pitch, no PowerPoint.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-marker">Then —</div>
+        <h3 class="how-step-title">We build</h3>
+        <p class="how-step-desc">You get a custom site — not a template with your logo slapped on it. We handle copy, design, and tech. You stay focused on your business.</p>
+      </div>
+      <div class="how-step reveal">
+        <div class="how-step-marker">After that —</div>
+        <h3 class="how-step-title">You grow</h3>
+        <p class="how-step-desc">Site goes live, you start showing up. We stick around — maintaining, updating, and making sure your presence keeps working for you every single day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section id="work">
+  <div class="work-header">
+    <div>
+      <div class="section-tag">Our work</div>
+      <h2 class="work-headline">Built to<br>impress clients.</h2>
+    </div>
+    <p class="work-note">First project in progress. This space will be filled with real client sites, not stock photos.</p>
+  </div>
+  <div class="work-placeholder">
+    <div class="work-signal"></div>
+    <p class="work-coming">Coming soon</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-left reveal">
+      <div class="section-tag">About</div>
+      <h2 class="about-headline">Jersey born.<br>Beach <em>built.</em></h2>
+      <p class="about-text">Anthony has been living at the coast for 16 years — far enough from the noise to think clearly, close enough to the community to actually give a damn about it.</p>
+      <p class="about-text">Bada Bing exists because too many great local businesses are invisible online. <strong>Not because they're not good enough — because nobody built them a front door.</strong></p>
+      <p class="about-text">The goal is simple: be the bridge between the people who know tech and the people who don't have time to. You focus on what you do. We make sure the world can find you doing it.</p>
+    </div>
+    <div class="about-right reveal">
+      <p class="about-pull">"I want to be the bridge between the tech savvy and the people who just want to run their business."</p>
+      <div class="about-name">Anthony Olcott</div>
+      <div class="about-title">Founder, Bada Bing Digital Services</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="section-tag" style="color:rgba(232,48,42,0.7);">Get in touch</div>
+    <h2 class="contact-headline">Ready to get<br><em>found?</em></h2>
+    <p class="contact-sub">No long forms. No automated responses. Just a real conversation<br>about what your business needs.</p>
+    <a href="mailto:badabingdigitalservices@gmail.com" class="contact-email">badabingdigitalservices@gmail.com</a>
+    <span class="contact-or">or</span>
+    <div>
+      <a href="https://calendly.com/badabingdigitalservices/30min" target="_blank" rel="noopener" class="btn-primary">Book a free call</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
 <footer>
-  © 2026 Solutions First — 910-383-9339 — Willputinlater@gmail.com
+  <a href="#hero" class="footer-logo">
+    <div class="footer-badge"><span>BB</span></div>
+    <span class="footer-name">Bada Bing Digital Services</span>
+  </a>
+  <span class="footer-copy">© 2026 Bada Bing Digital Services. Wilmington, NC.</span>
 </footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
 
 </body>
 </html>
