@@ -782,6 +782,39 @@
     gap: 1rem;
   }
 
+  .footer-middle {
+    flex: 1;
+    text-align: center;
+  }
+
+  .footer-email {
+    font-family: var(--sans);
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-email:hover { color: var(--signal); }
+
+  .footer-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+  }
+
+  .footer-privacy {
+    font-family: var(--sans);
+    font-size: 11px;
+    color: rgba(255,255,255,0.15);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-privacy:hover { color: rgba(255,255,255,0.4); }
+
   .footer-logo {
     display: flex;
     align-items: center;
@@ -840,7 +873,9 @@
     #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 4rem; }
     #hero::before { font-size: 200px; right: -30px; }
     .hero-right { display: none; }
-    #proof { padding: 1.25rem 1.5rem; gap: 1rem; }
+    #proof { padding: 1.25rem 1.5rem; gap: 0.75rem; flex-direction: column; align-items: center; text-align: center; }
+    .proof-item { justify-content: center; text-align: center; }
+    .proof-item::before { display: none; }
     #services, #how, #work, #about, #contact { padding: 5rem 1.5rem; }
     .services-header { grid-template-columns: 1fr; gap: 1.5rem; }
     .spread-opener { grid-template-columns: 1fr; }
@@ -854,7 +889,9 @@
     .how-step:nth-child(2) { padding-left: 0; }
     .about-inner { grid-template-columns: 1fr; gap: 3rem; }
     .work-note { text-align: left; }
-    footer { padding: 1.5rem; }
+    footer { padding: 1.5rem; flex-direction: column; align-items: flex-start; }
+    .footer-middle { text-align: left; }
+    .footer-right { align-items: flex-start; }
   }
 </style>
 </head>
@@ -1046,7 +1083,13 @@
     <div class="footer-badge"><span>BB</span></div>
     <span class="footer-name">Bada Bing Digital Services</span>
   </a>
-  <span class="footer-copy">© 2026 Bada Bing Digital Services. Wilmington, NC.</span>
+  <div class="footer-middle">
+    <a href="mailto:badabingdigitalservices@gmail.com" class="footer-email">badabingdigitalservices@gmail.com</a>
+  </div>
+  <div class="footer-right">
+    <span class="footer-copy">© 2026 Bada Bing Digital Services. Wilmington, NC.</span>
+    <a href="/privacy-policy.html" class="footer-privacy">Privacy Policy</a>
+  </div>
 </footer>
 
 <script>
