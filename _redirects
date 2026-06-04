@@ -1,0 +1,3 @@
+# Netlify redirects
+# Catch-all: anything not found → custom 404
+/*  /404.html  404
